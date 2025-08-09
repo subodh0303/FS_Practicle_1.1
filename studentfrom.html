@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Registration Form</title>
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --accent: #2b6cb0;
+      --muted: #6b7280;
+      --radius: 10px;
+      --gap: 16px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing: border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+    .container{
+      width:100%;max-width:900px;background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:0 10px 25px rgba(15,23,42,0.08);
+    }
+    .form-header{margin-bottom:12px}
+    .form-header h1{margin:0;font-size:1.5rem}
+    .subtitle{color:var(--muted);margin:6px 0 0}
+    .registration-form .grid{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);
+    }
+    .form-group{display:flex;flex-direction:column}
+    .form-group.full{grid-column:1/-1}
+    label{font-size:0.9rem;margin-bottom:6px;color:#374151}
+    input[type="text"],input[type="email"],input[type="tel"],input[type="date"],select,textarea,input[type="file"]{
+      padding:10px 12px;border:1px solid #e6e9ee;border-radius:8px;font-size:0.95rem;outline:none;transition:box-shadow .15s, border-color .15s;
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(43,108,176,0.06)}
+    fieldset{border:1px solid #e6e9ee;padding:10px;border-radius:8px}
+    legend{padding:0 6px;font-size:0.9rem}
+    .form-actions{display:flex;gap:12px;align-items:center}
+    .form-actions.full{grid-column:1/-1;justify-content:flex-end;margin-top:6px}
+    .btn{padding:10px 14px;border-radius:8px;border:1px solid transparent;cursor:pointer;background:transparent}
+    .btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+    .btn:hover{opacity:0.95}
+    .form-footer{margin-top:14px;color:var(--muted);font-size:0.85rem}
+    @media (max-width:700px){
+      .registration-form .grid{grid-template-columns:1fr}
+      .form-actions.full{justify-content:stretch}
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="form-header">
+      <h1>Student Registration</h1>
+      <p class="subtitle">Please fill in the details below to register.</p>
+    </header>
+
+    <form class="registration-form" id="studentForm" novalidate>
+      <div class="grid">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" required maxlength="50" placeholder="Enter first name">
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required maxlength="50" placeholder="Enter last name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" pattern="[0-9+\\-() ]{7,20}" placeholder="Optional">
+        </div>
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required>
+        </div>
+        <fieldset class="form-group">
+          <legend>Gender</legend>
+          <label><input type="radio" name="gender" value="male" required> Male</label>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="other"> Other</label>
+        </fieldset>
+        <div class="form-group">
+          <label for="course">Course</label>
+          <select id="course" name="course" required>
+            <option value="">Choose a course</option>
+            <option>BSc Computer Science</option>
+            <option>BA Economics</option>
+            <option>BCom</option>
+            <option>Diploma in Design</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="year">Year</label>
+          <select id="year" name="year" required>
+            <option value="">--</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" placeholder="Street, City, State, PIN"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="photo">Photo (optional)</label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+        </div>
+        <div class="form-actions full">
+          <button type="submit" class="btn primary">Submit</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+      </div>
+    </form>
+
+    <footer class="form-footer">
+      <small>By submitting, you agree that the information provided is accurate.</small>
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('studentForm');
+    form.addEventListener('submit', (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        const firstInvalid = form.querySelector(':invalid');
+        firstInvalid.focus();
+      } else {
+        e.preventDefault();
+        alert('Form submitted — this example prevents actual submission.');
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
